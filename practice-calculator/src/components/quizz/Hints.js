@@ -1,6 +1,6 @@
 import React from "react";
-import { LightbulbIcon } from "./icons/LightbulbIcon";
-import { ChevronDownIcon } from "./icons/ChevronDownIcon";
+import { LightbulbIcon } from "../common/icons/LightbulbIcon";
+import { ChevronDownIcon } from "../common/icons/ChevronDownIcon";
 
 function Hints({ isShown, onToggle, hintText }) {
   return (

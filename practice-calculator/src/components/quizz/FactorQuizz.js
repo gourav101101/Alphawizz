@@ -1,53 +1,18 @@
 import React, { useState, useRef, useCallback } from "react";
 
-import ProgressBar from "./ProgressBar";
-import QuestionNavigator from "./QuestionNavigator";
+import ProgressBar from "../common/ProgressBar";
+import QuestionNavigator from "../common/QuestionNavigator";
 import QuestionDisplay from "./QuestionDisplay";
 import Hints from "./Hints";
 import MathKeyboard from "./MathKeyboard";
 import MathInput from "./MathInput";
-import ActionButtons from "./ActionButtons";
-import Feedback from "./Feedback";
+import ActionButtons from "../common/ActionButtons";
+import Feedback from "../common/Feedback";
+import { algebraQuestions } from "../../data/algebra";
 
-const questions = [
-  {
-    id: 1,
-    text: "expand 3 × (9 + 2)",
-    latex: "3 \\times (9 + 2)",
-    hint: "Use the distributive property: a × (b + c) = a × b + a × c.",
-    solutionLatex: ["3 \\times 9 + 3 \\times 2", "33"],
-  },
-  {
-    id: 2,
-    text: "simplify x² ⋅ x³",
-    latex: "x^2 \\cdot x^3",
-    hint: "When multiplying powers with the same base, add the exponents.",
-    solutionLatex: ["x^5"],
-  },
-  {
-    id: 3,
-    text: "solve for x: 2x + 5 = 11",
-    latex: "2x + 5 = 11",
-    hint: "First, isolate the term with x by subtracting from both sides.",
-    solutionLatex: ["x=3"],
-  },
-  {
-    id: 4,
-    text: "find the root of √64",
-    latex: "\\sqrt{64}",
-    hint: "What number, when multiplied by itself, equals 64?",
-    solutionLatex: ["8"],
-  },
-  {
-    id: 5,
-    text: "expand (x + 2)²",
-    latex: "(x+2)^2",
-    hint: "Remember the formula (a+b)² = a² + 2ab + b².",
-    solutionLatex: ["x^2+4x+4"],
-  },
-];
+const questions = algebraQuestions.filter(q => q.topic === 'factor');
 
-function MathQuizz() {
+function FactorQuizz() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userAnswer, setUserAnswer] = useState("");
   const [showHints, setShowHints] = useState(false);
@@ -125,4 +90,4 @@ function MathQuizz() {
   );
 }
 
-export default MathQuizz;
+export default FactorQuizz;

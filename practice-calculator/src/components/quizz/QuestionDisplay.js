@@ -1,5 +1,5 @@
 import React from "react";
-import { BookmarkIcon } from "./icons/BookmarkIcon";
+import { BookmarkIcon } from "../common/icons/BookmarkIcon";
 
 function QuestionDisplay({ questionText, isBookmarked, onBookmarkToggle }) {
   return (

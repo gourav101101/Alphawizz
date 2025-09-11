@@ -29,11 +29,9 @@ function MathKey({ display, onInsert }) {
       onClick={onInsert}
       className="btn btn-light border d-flex align-items-center justify-content-center fs-5"
       style={{ height: "3rem" }}
-      // Replace □ with styled placeholder, and show sup for 'ⁿ'
+      // Replace ⁿ with □ for consistency
       dangerouslySetInnerHTML={{
-        __html: display
-          .replace(/□/g, '<span class="text-black-50">□</span>')
-          .replace("ⁿ", '<sup class="text-black-50">□</sup>'),
+        __html: display.replace("ⁿ", '□'),
       }}
     />
   );
